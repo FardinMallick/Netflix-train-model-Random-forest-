@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Netflix AI Predictor</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Netflix AI Predictor</h1>
+
+    <p class="subtitle">
+        Predict whether content is a Movie or TV Show
+    </p>
+
+    <form action="/predict" method="post">
+
+        <!-- COUNTRY -->
+
+        <select name="country" required>
+
+            <option value="">
+                Select Country
+            </option>
+
+            {% for name, code in countries.items() %}
+
+            <option value="{{ code }}">
+                {{ name }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+
+        <!-- RELEASE YEAR -->
+
+        <select name="release_year" required>
+
+    <option value="">
+        Select Release Year
+    </option>
+
+    {% for year in years %}
+
+    <option value="{{ year }}">
+        {{ year }}
+    </option>
+
+    {% endfor %}
+
+</select>
+        >
+
+
+        <!-- RATING -->
+
+        <select name="rating" required>
+
+            <option value="">
+                Select Rating
+            </option>
+
+            {% for name, code in ratings.items() %}
+
+            <option value="{{ code }}">
+                {{ name }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+
+        <!-- CATEGORY -->
+
+        <select name="listed_in" required>
+
+            <option value="">
+                Select Category
+            </option>
+
+            {% for name, code in categories.items() %}
+
+            <option value="{{ code }}">
+                {{ name }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+
+        <button type="submit">
+
+            Predict Content Type
+
+        </button>
+
+    </form>
+
+
+    <h2>
+
+        {{ prediction_text }}
+
+    </h2>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
