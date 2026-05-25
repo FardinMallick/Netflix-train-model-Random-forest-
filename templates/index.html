@@ -6,122 +6,134 @@
     <meta charset="UTF-8">
 
     <meta name="viewport"
-    content="width=device-width, initial-scale=1.0">
+          content="width=device-width, initial-scale=1.0">
 
     <title>Netflix AI Predictor</title>
-
     <link rel="stylesheet"
-    href="{{ url_for('static', filename='style.css') }}">
+href="{{ url_for('static', filename='style.css') }}">
 
 </head>
 
 <body>
 
-<div class="container">
+    <center>
 
-    <h1>Netflix AI Predictor</h1>
+        <h1>Netflix AI Predictor</h1>
 
-    <p class="subtitle">
-        Predict whether content is a Movie or TV Show
-    </p>
+        <h3>
+            Predict whether content is a Movie or TV Show
+        </h3>
 
-    <form action="/predict" method="post">
+        <form action="/predict" method="POST">
 
-        <!-- COUNTRY -->
+            <!-- COUNTRY -->
 
-        <select name="country" required>
+            <select name="country" required>
 
-            <option value="">
-                Select Country
-            </option>
+                <option value="">
+                    Select Country
+                </option>
 
-            {% for name, code in countries.items() %}
+                {% for name, code in countries.items() %}
 
-            <option value="{{ code }}">
-                {{ name }}
-            </option>
+                <option value="{{ code }}"
+                {% if selected_country == code %}selected{% endif %}>
 
-            {% endfor %}
+                    {{ name }}
 
-        </select>
+                </option>
 
+                {% endfor %}
 
-        <!-- RELEASE YEAR -->
+            </select>
 
-        <select name="release_year" required>
+            <br><br>
 
-    <option value="">
-        Select Release Year
-    </option>
+            <!-- YEAR -->
 
-    {% for year in years %}
+            <select name="release_year" required>
 
-    <option value="{{ year }}">
-        {{ year }}
-    </option>
+                <option value="">
+                    Select Release Year
+                </option>
 
-    {% endfor %}
+                {% for year in years %}
 
-</select>
-        >
+                <option value="{{ year }}"
+                {% if selected_year == year %}selected{% endif %}>
 
+                    {{ year }}
 
-        <!-- RATING -->
+                </option>
 
-        <select name="rating" required>
+                {% endfor %}
 
-            <option value="">
-                Select Rating
-            </option>
+            </select>
 
-            {% for name, code in ratings.items() %}
+            <br><br>
 
-            <option value="{{ code }}">
-                {{ name }}
-            </option>
+            <!-- RATING -->
 
-            {% endfor %}
+            <select name="rating" required>
 
-        </select>
+                <option value="">
+                    Select Rating
+                </option>
 
+                {% for name, code in ratings.items() %}
 
-        <!-- CATEGORY -->
+                <option value="{{ code }}"
+                {% if selected_rating == code %}selected{% endif %}>
 
-        <select name="listed_in" required>
+                    {{ name }}
 
-            <option value="">
-                Select Category
-            </option>
+                </option>
 
-            {% for name, code in categories.items() %}
+                {% endfor %}
 
-            <option value="{{ code }}">
-                {{ name }}
-            </option>
+            </select>
 
-            {% endfor %}
+            <br><br>
 
-        </select>
+            <!-- CATEGORY -->
 
+            <select name="listed_in" required>
 
-        <button type="submit">
+                <option value="">
+                    Select Category
+                </option>
 
-            Predict Content Type
+                {% for name, code in categories.items() %}
 
-        </button>
+                <option value="{{ code }}"
+                {% if selected_category == code %}selected{% endif %}>
 
-    </form>
+                    {{ name }}
 
+                </option>
 
-    <h2>
+                {% endfor %}
 
-        {{ prediction_text }}
+            </select>
 
-    </h2>
+            <br><br>
 
-</div>
+            <button type="submit">
 
-<script src="{{ url_for('static', filename='script.js') }}"></script>
+                Predict Content Type
+
+            </button>
+
+        </form>
+
+        <h1>
+
+            {{ prediction_text }}
+
+        </h1>
+
+    </center>
 
 </body>
+
 </html>

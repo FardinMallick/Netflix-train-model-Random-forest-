@@ -6,103 +6,127 @@ from sklearn.preprocessing import LabelEncoder
 
 app = Flask(__name__)
 
-# Load Dataset
 # -----------------------------
-df = pd.read_csv('netflix_titles.csv')
+# LOAD DATASET
+# -----------------------------
 
-# Drop unwanted columns
-# -----------------------------
-df = df.drop([
-    'show_id',
-    'title',
-    'director',
-    'cast',
-    'description'
-], axis=1)
+df = pd.read_csv("netflix_titles.csv")
 
-# Fill null values
-# -----------------------------
+# Fill missing values
 df['country'] = df['country'].fillna('Unknown')
-df['rating'] = df['rating'].fillna(df['rating'].mode()[0])
 
-# Remove duplicates
-# -----------------------------
-df = df.drop_duplicates()
+df['rating'] = df['rating'].fillna(
+    df['rating'].mode()[0]
+)
 
-# Create Encoders
+df['listed_in'] = df['listed_in'].fillna('Unknown')
+
 # -----------------------------
+# LABEL ENCODING
+# -----------------------------
+
 country_encoder = LabelEncoder()
 rating_encoder = LabelEncoder()
 listed_encoder = LabelEncoder()
 
-# Fit encoders
-# -----------------------------
-df['country_encoded'] = country_encoder.fit_transform(
+df['country'] = country_encoder.fit_transform(
     df['country'].astype(str)
 )
 
-
-df['rating_encoded'] = rating_encoder.fit_transform(
+df['rating'] = rating_encoder.fit_transform(
     df['rating'].astype(str)
 )
 
-
-df['listed_encoded'] = listed_encoder.fit_transform(
+df['listed_in'] = listed_encoder.fit_transform(
     df['listed_in'].astype(str)
 )
 
-# Create mappings for dropdowns
 # -----------------------------
+# DROPDOWN MAPPINGS
+# -----------------------------
+
 country_mapping = dict(
     zip(
         country_encoder.classes_,
-        country_encoder.transform(country_encoder.classes_)
+        country_encoder.transform(
+            country_encoder.classes_
+        )
     )
 )
 
 rating_mapping = dict(
     zip(
         rating_encoder.classes_,
-        rating_encoder.transform(rating_encoder.classes_)
+        rating_encoder.transform(
+            rating_encoder.classes_
+        )
     )
 )
 
 listed_mapping = dict(
     zip(
         listed_encoder.classes_,
-        listed_encoder.transform(listed_encoder.classes_)
+        listed_encoder.transform(
+            listed_encoder.classes_
+        )
     )
 )
-years=sorted(df['release_year'].unique())
 
-# Load trained model
+# Release Years
+years = sorted(df['release_year'].unique())
+
 # -----------------------------
-years=sorted(df['release_year'].unique())
-model = joblib.load('netflix_random_forest.pkl')
+# LOAD MODEL
+# -----------------------------
 
+model = joblib.load(
+    'netflix_random_forest.pkl'
+)
+
+# -----------------------------
+# HOME PAGE
+# -----------------------------
 
 @app.route('/')
+
 def home():
 
     return render_template(
+
         'index.html',
+
         countries=country_mapping,
+
         ratings=rating_mapping,
+
         categories=listed_mapping,
+
         years=years
     )
 
+# -----------------------------
+# PREDICT
+# -----------------------------
 
 @app.route('/predict', methods=['POST'])
+
 def predict():
 
-    country = int(request.form['country'])
+    country = int(
+        request.form['country']
+    )
 
-    release_year = int(request.form['release_year'])
+    release_year = int(
+        request.form['release_year']
+    )
 
-    rating = int(request.form['rating'])
+    rating = int(
+        request.form['rating']
+    )
 
-    listed_in = int(request.form['listed_in'])
+    listed_in = int(
+        request.form['listed_in']
+    )
 
     data = np.array([[
         country,
@@ -115,21 +139,38 @@ def predict():
 
     if prediction[0] == 0:
 
-        result = 'Movie'
+        result = "Movie"
 
     else:
 
-        result = 'TV Show'
+        result = "TV Show"
 
     return render_template(
+
         'index.html',
+
         prediction_text=f'Prediction : {result}',
+
         countries=country_mapping,
+
         ratings=rating_mapping,
+
         categories=listed_mapping,
-        years=years
+
+        years=years,
+
+        selected_country=country,
+
+        selected_year=release_year,
+
+        selected_rating=rating,
+
+        selected_category=listed_in
     )
 
+# -----------------------------
+# RUN APP
+# -----------------------------
 
 if __name__ == '__main__':
 

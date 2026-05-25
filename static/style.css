@@ -8,11 +8,10 @@ body{
 
     font-family: Arial, sans-serif;
 
-    background:
-    linear-gradient(
+    background: linear-gradient(
         135deg,
-        #0f0f0f,
-        #1a1a1a
+        #141414,
+        #000000
     );
 
     height: 100vh;
@@ -28,48 +27,46 @@ body{
 
 .container{
 
-    width: 420px;
+    background: rgba(255,255,255,0.08);
 
     padding: 40px;
 
-    border-radius: 25px;
+    border-radius: 20px;
 
-    background: rgba(255,255,255,0.08);
+    width: 450px;
 
-    backdrop-filter: blur(12px);
+    backdrop-filter: blur(10px);
 
-    box-shadow:
-    0 8px 32px rgba(0,0,0,0.5);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
 
     text-align: center;
 }
 
 h1{
 
-    color: #e50914;
+    color: #ff3b3b;
 
-    font-size: 38px;
+    margin-bottom: 15px;
 
-    margin-bottom: 10px;
+    font-size: 42px;
 }
 
-.subtitle{
-
-    color: #bbbbbb;
+p{
 
     margin-bottom: 30px;
 
-    font-size: 15px;
+    color: #ddd;
+
+    font-size: 18px;
 }
 
-input,
 select{
 
     width: 100%;
 
-    padding: 14px;
+    padding: 15px;
 
-    margin: 12px 0;
+    margin: 15px 0;
 
     border: none;
 
@@ -77,14 +74,11 @@ select{
 
     outline: none;
 
-    background: #222;
+    font-size: 17px;
+
+    background-color: #222;
 
     color: white;
-
-    font-size: 15px;
-}
-
-select{
 
     cursor: pointer;
 }
@@ -101,11 +95,15 @@ button{
 
     border-radius: 12px;
 
-    background: #e50914;
+    background: linear-gradient(
+        90deg,
+        #ff512f,
+        #ff9966
+    );
 
     color: white;
 
-    font-size: 18px;
+    font-size: 20px;
 
     font-weight: bold;
 
@@ -116,16 +114,16 @@ button{
 
 button:hover{
 
-    background: #ff1f1f;
-
     transform: scale(1.03);
+
+    opacity: 0.9;
 }
 
 h2{
 
-    margin-top: 25px;
+    margin-top: 30px;
 
-    color: #00ff99;
+    color: #9500ff;
 
-    font-size: 24px;
+    font-size: 32px;
 }
